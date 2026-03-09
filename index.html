@@ -177,45 +177,30 @@
     <h2 class="text-4xl font-bold text-center gradient-text mb-4 reveal">let's talk</h2>
     <div class="section-divider reveal"></div>
     <div class="glass-card max-w-2xl mx-auto p-8 rounded-3xl mt-16 reveal">
-      <form id="contactForm"
-      action="https://formsubmit.co/marufimran434@gmail.com"
-      method="POST"
-      class="space-y-6">
+      <form id="contactForm" class="space-y-6">
 
-  <!-- FormSubmit settings -->
   <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_subject" value="New Contact Message">
-  <input type="hidden" name="_template" value="table">
 
   <div>
     <label class="block mb-2 text-sm font-medium">Full name</label>
-    <input 
-      type="text"
-      name="name"
-      required
-      class="w-full p-4 rounded-xl bg-white/20 dark:bg-black/20 border border-white/30 focus:border-blue-500 outline-none transition-all">
+    <input type="text" name="name" required
+      class="w-full p-4 rounded-xl bg-white/20 border border-white/30">
   </div>
 
   <div>
     <label class="block mb-2 text-sm font-medium">Email</label>
-    <input 
-      type="email"
-      name="email"
-      required
-      class="w-full p-4 rounded-xl bg-white/20 dark:bg-black/20 border border-white/30 focus:border-blue-500 outline-none transition-all">
+    <input type="email" name="email" required
+      class="w-full p-4 rounded-xl bg-white/20 border border-white/30">
   </div>
 
   <div>
     <label class="block mb-2 text-sm font-medium">Message</label>
-    <textarea
-      rows="4"
-      name="message"
-      required
-      class="w-full p-4 rounded-xl bg-white/20 dark:bg-black/20 border border-white/30 focus:border-blue-500 outline-none transition-all"></textarea>
+    <textarea name="message" rows="4" required
+      class="w-full p-4 rounded-xl bg-white/20 border border-white/30"></textarea>
   </div>
 
   <button type="submit"
-    class="magnetic w-full py-4 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold shadow-lg flex items-center justify-center gap-2">
+    class="w-full py-4 rounded-full bg-blue-600 text-white flex justify-center items-center gap-2">
 
     <span>Send message</span>
 
@@ -237,6 +222,11 @@
     <div><h4 class="font-semibold mb-3">Contact</h4><p class="text-sm">hello@nexus.agency<br>+1 (800) 555 1234</p></div>
   </div>
 </footer>
+
+<div id="toast"
+style="position:fixed;bottom:20px;right:20px;background:#16a34a;color:white;padding:12px 20px;border-radius:8px;display:none;">
+Message sent successfully!
+</div>
 
 <!-- JS: theme, animations, loaders, slider, counters -->
 <script>
@@ -384,11 +374,44 @@
     // close on link click
     mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // ------ contact form loading simulation ------
-    document.getElementById('contactForm').addEventListener('submit', (e) => {
-  const btn = e.target.querySelector('button[type="submit"]');
+const form = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+
+form.addEventListener('submit', async function(e) {
+
+  e.preventDefault();
+
+  const btn = form.querySelector('button');
   const spinner = btn.querySelector('.loading-spinner');
+
   spinner.classList.remove('hidden');
+
+  const formData = new FormData(form);
+
+  try {
+
+    await fetch("https://formsubmit.co/ajax/yourgmail@gmail.com", {
+      method: "POST",
+      body: formData
+    });
+
+    spinner.classList.add('hidden');
+
+    form.reset();
+
+    toast.style.display = "block";
+
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 3000);
+
+  } catch (error) {
+
+    spinner.classList.add('hidden');
+    alert("Failed to send message");
+
+  }
+
 });
   })();
 </script>
